@@ -6,6 +6,10 @@ import random
 
 import os
 
+class Casilla:
+    def __init__(self, nombre):
+        self.nombre = nombre
+
 def limpiar():
     os.system("cls") # SIRVE PARA QUE SOLO SE VISUALICE UN ÚNICO DADO DURANTE TODA LA PARTIDA
 
@@ -84,6 +88,30 @@ for i in range(jugadores):
 posiciones= [1]*jugadores
 turnos_perdidos = [0] * jugadores
 propietario = [None] * 21
+
+casillas = [
+    None,
+    Casilla("INICIO"),
+    Casilla("MADRID"),
+    Casilla("PARÍS"),
+    Casilla("IMPUESTOS"),
+    Casilla("CÁRCEL"),
+    Casilla("PANELES SOLARES"),
+    Casilla("WELLINGTON"),
+    Casilla("CAMBERRA"),
+    Casilla("IMPUESTOS"),
+    Casilla("PRETORIA"),
+    Casilla("ROBO"),
+    Casilla("WASHINGTON DC"),
+    Casilla("AEROGENERADORES"),
+    Casilla("OTTAWA"),
+    Casilla("BLOEMFONTEIN"),
+    Casilla("RETROCEDE"),
+    Casilla("BANCO"),
+    Casilla("TOKYO"),
+    Casilla("PEKÍN"),
+    Casilla("SALIDA")
+]
 
 
 for i in range(jugadores):
@@ -182,12 +210,12 @@ while True:
 
         # CASILLA 1
         if posiciones[i] == 1:
-            print("INICIO")
+            print(casillas[1].nombre)
 
 
         # CASILLA 2
         elif posiciones[i] == 2:
-            print("PROPIEDAD")
+            print(casillas[2].nombre)
 
 
             if propietario[2] is None:
@@ -214,7 +242,7 @@ while True:
 
         # CASILLA 3
         elif posiciones[i] == 3:
-            print("PROPIEDAD")
+            print(casillas[3].nombre)
 
 
             if propietario[3] is None:
@@ -241,21 +269,21 @@ while True:
 
         # CASILLA 4
         elif posiciones[i] == 4:
-            print("IMPUESTOS")
+            print(casillas[4].nombre)
             print("Toca pagar 75€")
             saldo[i] -= 75
 
 
         # CASILLA 5
         elif posiciones[i] == 5:
-            print("CÁRCEL")
+            print(casillas[5].nombre)
             turnos_perdidos[i] = 1
             print("Pierdes el próximo turno")
 
 
         # CASILLA 6
         elif posiciones[i] == 6:
-            print("PANELES SOLARES")
+            print(casillas[6].nombre)
 
 
             if propietario[6] is None:
@@ -288,7 +316,7 @@ while True:
 
         # CASILLA 7
         elif posiciones[i] == 7:
-            print("PROPIEDAD - WELLINGTON")
+            print(casillas[7].nombre)
 
 
             if propietario[7] is None:
@@ -315,7 +343,7 @@ while True:
 
         # CASILLA 8
         elif posiciones[i] == 8:
-            print("PROPIEDAD - CAMBERRA")
+            print(casillas[8].nombre)
 
 
             if propietario[8] is None:
@@ -342,14 +370,14 @@ while True:
 
         # CASILLA 9
         elif posiciones[i] == 9:
-            print("IMPUESTOS")
+            print(casillas[9].nombre)
             print("Toca pagar 100€")
             saldo[i] -= 100
 
 
         # CASILLA 10
         elif posiciones[i] == 10:
-            print("PROPIEDAD DE LUJO - PRETORIA")
+            print(casillas[10].nombre)
 
 
             if propietario[10] is None:
@@ -374,9 +402,9 @@ while True:
                 print(f"Pagas 14€ a {nombres[propietario[10]]}")
 
 
-                # CASILLA 11
+        # CASILLA 11
         elif posiciones[i] == 11:
-            print("ROBO")
+            print(casillas[11].nombre)
             print("Robas 50€ a cada jugador")
 
 
@@ -395,7 +423,7 @@ while True:
 
         # CASILLA 12
         elif posiciones[i] == 12:
-            print("PROPIEDAD - WASHINGTON DC")
+            print(casillas[12].nombre)
 
 
             if propietario[12] is None:
@@ -422,7 +450,7 @@ while True:
 
         # CASILLA 13
         elif posiciones[i] == 13:
-            print("AEROGENERADORES")
+            print(casillas[13].nombre)
 
 
             if propietario[13] is None:
@@ -460,7 +488,7 @@ while True:
 
         # CASILLA 14
         elif posiciones[i] == 14:
-            print("PROPIEDAD - OTTAWA")
+            print(casillas[14].nombre)
 
 
             if propietario[14] is None:
@@ -487,7 +515,7 @@ while True:
 
         # CASILLA 15
         elif posiciones[i] == 15:
-            print("PROPIEDAD DE LUJO - BLOEMFONTEIN")
+            print(casillas[15].nombre)
 
 
             if propietario[15] is None:
@@ -514,7 +542,7 @@ while True:
 
         # CASILLA 16
         elif posiciones[i] == 16:
-            print("RETROCEDE")
+            print(casillas[16].nombre)
 
 
             dado_retroceso = random.randint(1, 6)
@@ -536,14 +564,14 @@ while True:
 
         # CASILLA 17
         elif posiciones[i] == 17:
-            print("BANCO")
+            print(casillas[17].nombre)
             print("Recibes 50€ por un ingreso inesperado")
             saldo[i] += 50
 
 
         # CASILLA 18
         elif posiciones[i] == 18:
-            print("PROPIEDAD - TOKYO")
+            print(casillas[18].nombre)
 
 
             if propietario[18] is None:
@@ -580,7 +608,7 @@ while True:
 
         # CASILLA 19
         elif posiciones[i] == 19:
-            print("PROPIEDAD - PEKÍN")
+            print(casillas[19].nombre)
 
 
             if propietario[19] is None:
@@ -617,7 +645,7 @@ while True:
 
         # CASILLA 20
         elif posiciones[i] == 20:
-            print("SALIDA")
+            print(casillas[20].nombre)
             saldo[i] += 100
             print(f"{nombres[i]} recibe 100€ por llegar a la salida")
 
@@ -669,4 +697,3 @@ while True:
         print("====================")
 
         break
-
