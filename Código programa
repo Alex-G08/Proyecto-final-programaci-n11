@@ -4,6 +4,11 @@
 
 import random
 
+import os
+
+def limpiar():
+    os.system("cls") # SIRVE PARA QUE SOLO SE VISUALICE UN ÚNICO DADO DURANTE TODA LA PARTIDA
+
 
 # Inicio
 print("\t ***INSTRUCCIONES***")
@@ -153,9 +158,11 @@ while True:
 
         input(f"\nTurno de {nombres[i]}. Pulsa ENTER para tirar el dado...")
 
+        limpiar()
+
+        print(f"Turno de {nombres[i]}")
 
         dado = random.randint(1, 6)
-
 
         print("Ha salido:")
         tirar_dado(dado)
