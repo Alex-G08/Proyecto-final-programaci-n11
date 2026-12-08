@@ -6,12 +6,30 @@ import random
 
 import os
 
+def mostrar_estado_jugadores():
+    print("\n--- ESTADO ACTUAL DE LOS JUGADORES ---")
+    for j in range(jugadores):
+        if saldo[j] <= 0:
+            estado = "Eliminado"
+        elif turnos_perdidos[j] > 0:
+            estado = "En la cárcel (pierde turno)"
+        else:
+            estado = "En juego"
+        print(
+            f"{nombres[j]} ({fichas_asignadas[j]}) | "
+            f"Casilla {posiciones[j]}: {casillas[posiciones[j]].nombre} | "
+            f"Saldo: {saldo[j]}€ | {estado}"
+        )
+    print("--------------------------------------")
+
+
 class Casilla:
     def __init__(self, nombre):
         self.nombre = nombre
 
 def limpiar():
-    os.system("cls") # SIRVE PARA QUE SOLO SE VISUALICE UN ÚNICO DADO DURANTE TODA LA PARTIDA
+    os.system("cls" if os.name == "nt" else "clear")
+    mostrar_estado_jugadores() # SIRVE PARA QUE SOLO SE VISUALICE UN ÚNICO DADO DURANTE TODA LA PARTIDA
 
 
 # Inicio
